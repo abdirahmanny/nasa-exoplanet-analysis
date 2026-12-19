@@ -10,3 +10,6 @@ htmlcov/
 node_modules/
 .next/
 out/
+
+# Locally generated analytical reports
+reports/

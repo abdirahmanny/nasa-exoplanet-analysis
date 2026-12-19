@@ -52,3 +52,14 @@ portable compressed snapshots, transactional idempotent import, and bounded
 refresh history are implemented. All 22 database/ingestion tests and 10 original
 analytical tests passed. A weekly public-runner workflow is prepared but has
 not run on GitHub and remains inactive on the V2 branch. See [INGESTION.md](INGESTION.md).
+
+## Stage 4 verification
+
+Implemented bounded multiplicative feature similarity, normalized configurable
+weights, coverage-aware rankings, partial uncertainty bounds, deterministic
+weight sensitivity and same-snapshot V1 comparison. Every catalog record is
+retained. The portable report identifies the source and model version; the
+PostgreSQL query supplies the same inputs. All 26 offline and 23 database-suite
+tests passed, including SQL/file parity across all 6,488 records. The model is
+an exploratory heuristic rather than a validated habitability score.
+See [ANALYTICS.md](ANALYTICS.md).

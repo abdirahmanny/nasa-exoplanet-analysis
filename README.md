@@ -4,7 +4,7 @@ Atlas is an exoplanet analytics project using NASA Exoplanet Archive data to exp
 
 **Live V1:** [Exoplanet Explorer](https://exploringexoplanets.streamlit.app/).
 
-V2 is being developed on `atlas-v2`. Stages 1–3 implement shared analytical modules, a PostgreSQL-backed catalog, live NASA TAP ingestion, validation, run history and compressed full-data snapshots. The scheduled workflow is prepared; ML, FastAPI and the redesigned Next.js frontend remain planned.
+V2 is being developed on `atlas-v2`. Stages 1–4 implement shared analytical modules, a PostgreSQL-backed catalog, live NASA TAP ingestion, validation, run history, compressed full-data snapshots and configurable multi-feature ranking with uncertainty and sensitivity analysis. The scheduled workflow is prepared; ML, FastAPI and the redesigned Next.js frontend remain planned.
 
 ## Run the existing application
 
@@ -58,6 +58,15 @@ See [Database design and verification](docs/DATABASE.md). The existing Streamlit
 ## Refresh NASA data
 
 With the database environment configured as above, run `python -m backend.app.ingestion`. The validated full catalog is published locally in `data/published/snapshot.json.gz` with run history alongside it. See [Ingestion and recovery](docs/INGESTION.md) for the query, quality checks, and zero-cost scheduled workflow.
+
+## Run the V2 analytical engine
+
+```bash
+python -m backend.app.analytics.report
+python -m backend.app.analytics.report --weights 30 40 15 15 --output reports/analysis.json
+```
+
+The report computes scores from the verified full publication, with missingness coverage, partial uncertainty bounds, V1 comparison and reproducible weight scenarios. Add `--include-catalog` to export every planet. See [Analytical engine](docs/ANALYTICS.md) for the model assumptions and verification.
 
 ## Original snapshot results
 

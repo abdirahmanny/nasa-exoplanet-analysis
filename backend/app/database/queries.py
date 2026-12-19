@@ -110,3 +110,29 @@ def read_catalog(conn: psycopg.Connection, snapshot_id: str):
     for column in columns[1:]:
         frame[column] = pd.to_numeric(frame[column], errors="raise").astype(float)
     return frame
+
+
+def read_analytics_catalog(conn: psycopg.Connection, snapshot_id: str):
+    """Feed the same V2 engine from PostgreSQL or the portable publication."""
+    import pandas as pd
+
+    with conn.cursor(row_factory=dict_row) as cur:
+        rows = cur.execute("""
+            SELECT m.pl_name, m.host_name AS hostname, m.pl_rade, m.pl_insol,
+                   m.pl_orbsmax, m.st_lum, m.st_teff, m.pl_eqt,
+                   d.pl_bmasse, d.pl_bmassprov, d.pl_orbper, d.pl_orbeccen,
+                   d.st_mass, d.st_rad, d.sy_dist, d.ra, d.dec, d.disc_year,
+                   d.discoverymethod, d.pl_radeerr1, d.pl_radeerr2,
+                   d.pl_insolerr1, d.pl_insolerr2, d.pl_radelim, d.pl_insollim
+            FROM planetary_measurements m LEFT JOIN planetary_details d
+              ON m.snapshot_id = d.snapshot_id AND m.pl_name = d.pl_name
+            WHERE m.snapshot_id = %s ORDER BY m.pl_name
+        """, (snapshot_id,)).fetchall()
+    columns = ["pl_name", "hostname", "pl_rade", "pl_insol", "pl_orbsmax", "st_lum",
+               "st_teff", "pl_eqt", "pl_bmasse", "pl_bmassprov", "pl_orbper", "pl_orbeccen",
+               "st_mass", "st_rad", "sy_dist", "ra", "dec", "disc_year", "discoverymethod",
+               "pl_radeerr1", "pl_radeerr2", "pl_insolerr1", "pl_insolerr2", "pl_radelim", "pl_insollim"]
+    frame = pd.DataFrame.from_records(rows, columns=columns)
+    for column in set(columns) - {"pl_name", "hostname", "pl_bmassprov", "discoverymethod"}:
+        frame[column] = pd.to_numeric(frame[column], errors="raise").astype(float)
+    return frame

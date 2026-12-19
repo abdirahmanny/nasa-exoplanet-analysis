@@ -41,6 +41,10 @@ The original Streamlit app is still the V1 presentation layer; the database is a
 
 Live NASA TAP retrieval validates the count, selected schema, field ranges, and historical catalog size before transactional import. An extended details table and ingestion run log retain typed values and quality metrics. The gzip JSON publication bundles the complete canonical CSV and its provenance; atomic file replacement preserves the last valid catalog on failed refreshes. A bounded public-runner workflow is prepared but inactive on the V2 branch. See [INGESTION.md](INGESTION.md).
 
+## Stage 4 (implemented)
+
+The vectorized analytical engine prepares per-feature similarities, coverage, and partial error bounds once, then applies normalized weights and reproducible sensitivity scenarios. Both PostgreSQL and the verified compressed publication feed the same engine. The offline CLI emits model/snapshot provenance, all candidate ranks, a V1 comparison, and optionally the entire catalog. See [ANALYTICS.md](ANALYTICS.md).
+
 ## V2 target (planned)
 
 ```text
