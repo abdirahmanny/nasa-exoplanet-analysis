@@ -52,6 +52,5 @@ The published December 2026 snapshot contains 6,488 planets. Atlas uses radius a
 - [Database, refresh, tests, and deployment](docs/DEVELOPMENT.md)
 - [API reference](docs/API.md)
 
-Homepage artwork is AI-generated and illustrative, not an observed exoplanet.
 
 Developed by Abdirahman Ahmed.
