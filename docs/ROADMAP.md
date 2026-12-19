@@ -26,3 +26,20 @@ Each stage starts with an implementation proposal, acceptance criteria and user 
 ## Stage 1 baseline
 
 Historical fixture: 6,451 input rows, 5,816 valid screening rows, 1,440 radius-filtered rows, 39 candidates and 5,552 insolation comparisons. The best V1 candidate and all 39 ranks match the checked-in dataset; relative discrepancies reproduce the historical mean and median. The 10 offline unit tests and CLI/chart smoke test passed with Python 3.12, Pandas 2.2.3 and NumPy 2.3.5. Streamlit and Plotly were not installed in the test environment; the legacy dashboard's syntax and data pipeline were checked, but browser rendering remains to be verified.
+
+## Stage 2 verification
+
+Implemented PostgreSQL migrations, stable planet/explicit host keys, snapshot IDs,
+integrity constraints and indexes, transactional CSV import, and parameterized
+queries. PostgreSQL 16.2 was exercised locally using a temporary bundled server
+because Docker is unavailable in the execution environment. All 14 database-suite
+tests (10 real PostgreSQL tests and 4 parser tests) and all 10 Stage 1 tests passed.
+SQL returned 6,451 records, 5,816 valid, 1,440 rocky and 39 candidates; every candidate
+score matched the V1 fixture. Failed inserts rolled back and repeat imports
+did not change row counts or the original import timestamp.
+
+Docker Compose configuration is supplied for development but its container
+startup was not exercised here. No hosted database or paid resources were created.
+The historical CSV has no host names: those relationships remain NULL until Stage 3
+adds explicit archive host identifiers. Live NASA retrieval, scheduling, run logs,
+and published snapshots are out of scope for Stage 2.

@@ -4,7 +4,7 @@ Atlas is an exoplanet analytics project using NASA Exoplanet Archive data to exp
 
 **Live V1:** [Exoplanet Explorer](https://exploringexoplanets.streamlit.app/).
 
-V2 is being developed on `atlas-v2`. Stage 1 extracts the existing analysis into reusable Python code. PostgreSQL, scheduled ingestion, ML, FastAPI and the redesigned Next.js frontend are planned, not yet implemented.
+V2 is being developed on `atlas-v2`. Stages 1 and 2 implement shared analytical modules and a PostgreSQL-backed catalog. Scheduled NASA ingestion, ML, FastAPI and the redesigned Next.js frontend remain planned.
 
 ## Run the existing application
 
@@ -34,6 +34,26 @@ python -m unittest discover -s backend/tests -v
 ```
 
 Tests do not require network access, an API key, a database or any UI dependencies.
+
+## Run the PostgreSQL catalog
+
+Use Docker Desktop or another local Docker Compose installation. No hosted database is required.
+
+```powershell
+docker compose up -d --wait
+python -m pip install -r backend/requirements-db.txt
+$env:ATLAS_DATABASE_URL = "postgresql://atlas:atlas_dev@127.0.0.1:5433/atlas"
+python -m backend.app.database.seed
+python -m backend.app.database.report
+$env:ATLAS_TEST_DATABASE_URL = $env:ATLAS_DATABASE_URL
+python -m unittest discover -s backend/tests_db -v
+```
+
+On macOS/Linux, use `export ATLAS_DATABASE_URL=postgresql://atlas:atlas_dev@127.0.0.1:5433/atlas` and `export ATLAS_TEST_DATABASE_URL="$ATLAS_DATABASE_URL"` instead of the PowerShell assignments. The connection string is for the loopback-only development container. Set `ATLAS_DEV_DB_PASSWORD` and `ATLAS_DEV_DB_PORT` before first startup to customize it; use matching values in the URL.
+
+The seed command applies migrations and imports the checked-in CSV. Rerunning it is safe. The report runs SQL queries against PostgreSQL, not the exported ranking CSV. Tests create and remove only their own isolated schema; use a disposable local database. Stop the container with `docker compose down` (the volume is retained).
+
+See [Database design and verification](docs/DATABASE.md). The existing Streamlit interface still reads the local snapshot until the new API and frontend are integrated.
 
 ## Original snapshot results
 

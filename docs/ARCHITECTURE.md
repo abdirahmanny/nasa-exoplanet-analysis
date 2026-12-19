@@ -31,6 +31,12 @@ screen + rank     compare insolation
 
 Paths are relative to the repository, not the caller's working directory. The original CSV and ranking fixture stay unchanged. The original comparison cohort requires a recorded radius as well as the inputs for flux; this is intentional for V1 regression parity. Stage 4 can explicitly revise that cohort and record differences.
 
+## Stage 2 (implemented)
+
+PostgreSQL stores stable planet identities, optional explicit host identities, immutable content-addressed catalog snapshots, and per-snapshot measurements. Numbered SQL migrations use a checksum ledger and transactional locking. The local seeder validates and imports the original CSV in one transaction, deduplicating identical inputs by SHA-256. A SQL query layer supports profile lookup, bounded pagination, search, physical filters, candidate ranking and aggregation. The full stored catalog can also feed the existing NumPy/Pandas pipeline. See [DATABASE.md](DATABASE.md).
+
+The original Streamlit app is still the V1 presentation layer; the database is a working V2 backend component, not yet wired into the public application.
+
 ## V2 target (planned)
 
 ```text
@@ -78,12 +84,12 @@ backend/app/
   preprocessing/
   analytics/
   ingestion/      # Stage 3
-  database/       # Stage 2
+  database/       # Implemented in Stage 2
   ml/             # Stage 5
   api/            # Stage 6
 backend/tests/
 frontend/         # Next.js starts in Stage 7
-migrations/       # Stage 2
+migrations/       # Implemented in Stage 2
 docs/
 data/             # Original V1 snapshot, retained for reproducibility
 figures/

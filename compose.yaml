@@ -1,0 +1,19 @@
+# Local development only. No cloud resource is created.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: atlas
+      POSTGRES_USER: atlas
+      POSTGRES_PASSWORD: ${ATLAS_DEV_DB_PASSWORD:-atlas_dev}
+    ports:
+      - "127.0.0.1:${ATLAS_DEV_DB_PORT:-5433}:5432"
+    volumes:
+      - atlas_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U atlas -d atlas"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  atlas_pgdata:
