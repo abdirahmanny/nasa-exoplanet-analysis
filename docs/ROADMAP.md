@@ -1,6 +1,6 @@
 # Atlas V2 roadmap
 
-Each stage starts with an implementation proposal, acceptance criteria and user approval before work proceeds. Each ends with tests and a report of what actually changed. Do not present planned work as completed on a resume.
+Each stage starts with an implementation summary and acceptance criteria. The owner authorized stages 5–10 to proceed without additional approvals. Each ends with tests and a report of what actually changed. Do not present planned work as completed on a resume.
 
 | Stage | Deliverable | Acceptance gate |
 | --- | --- | --- |
@@ -83,3 +83,7 @@ Original cinematic horizon artwork, responsive research-question hero, decorativ
 ## Stage 9 verification
 
 Full explorer and observatory implemented, including interactive sky/feature/PCA views, profiles, weights, partial uncertainty and sensitivity, model trials, discovery statistics, pipeline status, CSV export and methodology. Typecheck, static build and browser interaction checks passed; desktop/mobile screenshots inspected.
+
+## Stage 10 verification
+
+Locked frontend and Python dependencies, public-only bounded CI, cross-language API/browser score parity, full derived-publication rollback, real API and forced-offline browser E2E, measured local benchmarks, and Vercel static deployment configuration. 61 Python/TypeScript tests plus browser smoke passed; actual live full refresh took 14.3 seconds. Public hosting and scheduled default-branch activation require verified Hobby account access and deliberate V1 migration; no paid resources were provisioned. See [DEPLOYMENT.md](DEPLOYMENT.md).

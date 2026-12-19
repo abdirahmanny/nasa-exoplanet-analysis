@@ -10,10 +10,14 @@ export function unpack(b:Bundle):Planet[]{return b.catalog.rows.map(row=>Object.
 export async function fetchBundle(signal?:AbortSignal):Promise<{bundle:Bundle;mode:"api"|"snapshot"}>{
   const remote=process.env.NEXT_PUBLIC_ATLAS_API_URL?.replace(/\/$/,"");
   const read=async(url:string,extra?:AbortSignal)=>{
-    const response=await fetch(url,{signal:extra??signal,cache:"no-store"});
+    const response=await fetch(url,{signal:extra??signal,cache:"default"});
     if(!response.ok || !response.body)throw new Error("Publication unavailable");
-    const stream=response.body.pipeThrough(new DecompressionStream("gzip"));
-    const data=await new Response(stream).json() as Bundle;
+    const bytes=new Uint8Array(await response.arrayBuffer());
+    if(bytes.byteLength>32*1024*1024)throw new Error("Publication too large");
+    // Some static hosts transparently decode content-encoded gzip.
+    const data=(bytes[0]===0x1f&&bytes[1]===0x8b
+      ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).json()
+      : JSON.parse(new TextDecoder().decode(bytes))) as Bundle;
     return validateBundle(data);
   };
   if(remote){try{return {bundle:await read(remote+"/v1/bundle",AbortSignal.any([signal??new AbortController().signal,AbortSignal.timeout(4500)])),mode:"api"}}catch{if(signal?.aborted)throw new DOMException("Aborted","AbortError")}}
@@ -54,4 +58,7 @@ export const percent=(v:number,digits=0)=>`${(v*100).toFixed(digits)}%`;
 export function download(name:string,content:string,type="text/csv"){
   const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
 }
-export const csvCell=(v:Scalar|undefined)=>`"${String(v??"").replaceAll('"','""')}"`;
+export const csvCell=(v:Scalar|undefined)=>{
+  const value=typeof v==="string"&&/^[\t\r\n=+@-]/.test(v)?"'"+v:String(v??"");
+  return `"${value.replaceAll('"','""')}"`;
+};

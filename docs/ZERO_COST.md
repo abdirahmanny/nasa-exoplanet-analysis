@@ -31,3 +31,7 @@ The public dataset is small enough to evaluate this architecture without requiri
 - Stage 10: verify both hosting projects remain on free plans, no overage or paid add-ons are enabled, monitor quotas, and test cold starts/stale snapshot fallback. Preserve V1 until the full V2 application passes.
 
 There is no guarantee of unlimited free uptime or usage. Feature parity is a product requirement; zero-cost is a non-negotiable infrastructure constraint.
+
+## Stage 10 outcome
+
+The complete static application is built and tested. Local full refresh took 14.3 seconds, the CPU model batch approximately one second, the portable serving bundle under 0.9 MB, and total static export approximately 1.79 MB. No request-time ML, inference, external service, database account, function or paid API is required. Forced API outage passed the full-data E2E check. Vercel Hobby account and deployment are not verified; do not activate billing. See [DEPLOYMENT.md](DEPLOYMENT.md).

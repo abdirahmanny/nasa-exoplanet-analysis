@@ -4,9 +4,32 @@ Atlas is an exoplanet analytics project using NASA Exoplanet Archive data to exp
 
 **Live V1:** [Exoplanet Explorer](https://exploringexoplanets.streamlit.app/).
 
-V2 is being developed on `atlas-v2`. Stages 1–7 implement shared analytical modules, a PostgreSQL-backed catalog, live NASA TAP ingestion, validation, run history, compressed full-data snapshots and configurable multi-feature ranking with uncertainty and sensitivity analysis. CPU-only clustering, PCA and model evaluation are implemented; a complete read-only FastAPI service and Next.js frontend foundation are implemented. The scheduled workflow is prepared.
+**Atlas V2** is implemented on the `atlas-v2` branch: validated NASA ingestion, PostgreSQL, an explainable weighted analytical engine, CPU clustering/PCA, a read-only FastAPI service, and a complete responsive Next.js observatory. All 6,488 published records are available without a hosted API. The legacy `main` deployment is unchanged.
 
-## Run the existing application
+![Atlas V2 cinematic homepage](docs/screenshots/homepage.webp)
+
+![Atlas V2 interactive observatory](docs/screenshots/observatory.webp)
+
+## Quick start — V2
+
+```bash
+git switch atlas-v2
+git pull --ff-only
+cd frontend
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000. No API key or hosted service required.
+
+- **Explorer:** search, filter, sort, paginate and export the full catalog.
+- **Observatory:** real RA/Dec sky positions, feature scatter, PCA, selected profiles, configurable weights, uncertainty, ranking stability, model evaluation and ingestion history.
+- **Backend:** NASA TAP refresh → transactional PostgreSQL → CPU batch analytics/ML → versioned compressed publication → FastAPI or full browser snapshot.
+- **Verified:** 61 Python/TypeScript tests plus desktop/mobile browser checks and actual full live NASA refresh. See [deployment and verification](docs/DEPLOYMENT.md).
+
+Public V2 hosting is prepared but not yet verified. Existing V1 stays live. The screenshots above are from the tested static production build.
+
+## Run the legacy Streamlit application
 
 From the repository root, using Python 3.12:
 

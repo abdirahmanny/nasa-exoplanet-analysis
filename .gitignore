@@ -13,3 +13,5 @@ out/
 
 # Locally generated analytical reports
 reports/
+
+.vercel/

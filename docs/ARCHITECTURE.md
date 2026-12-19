@@ -45,7 +45,7 @@ Live NASA TAP retrieval validates the count, selected schema, field ranges, and 
 
 The vectorized analytical engine prepares per-feature similarities, coverage, and partial error bounds once, then applies normalized weights and reproducible sensitivity scenarios. Both PostgreSQL and the verified compressed publication feed the same engine. The offline CLI emits model/snapshot provenance, all candidate ranks, a V1 comparison, and optionally the entire catalog. See [ANALYTICS.md](ANALYTICS.md).
 
-## V2 target (planned)
+## V2 implemented architecture
 
 ```text
 NASA TAP/PSCompPars
@@ -104,3 +104,7 @@ figures/
 ```
 
 Directories for future stages will be created with real implementations rather than empty scaffolding. Keep development on `atlas-v2`; avoid merging into the deployed branch until the full replacement is verified.
+
+## Stages 5–10
+
+K-means/DBSCAN evaluation and PCA run in a CPU-only batch. The read API depends on FastAPI and standard-library bundle decoding, not sklearn or PostgreSQL. Next.js exports four static routes and downloads either the full API bundle or identical local bytes. Both modes recalculate rankings from the same feature components and scenario factors, tested against Python. Native Canvas keeps sky/feature/PCA charts interactive without WebGL resources. The final CI, lockfiles and Vercel static configuration are ready; public account deployment remains unverified. See [DEPLOYMENT.md](DEPLOYMENT.md).

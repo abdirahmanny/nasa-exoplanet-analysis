@@ -1,0 +1,18 @@
+{
+  "$schema":"https://openapi.vercel.sh/vercel.json",
+  "framework":null,
+  "installCommand":"npm --prefix frontend ci",
+  "buildCommand":"npm --prefix frontend run build",
+  "outputDirectory":"frontend/out",
+  "trailingSlash":true,
+  "headers":[
+    {"source":"/atlas-bundle.json.gz","headers":[
+      {"key":"Content-Type","value":"application/gzip"},
+      {"key":"Cache-Control","value":"public, max-age=300"}
+    ]},
+    {"source":"/(.*)","headers":[
+      {"key":"X-Content-Type-Options","value":"nosniff"},
+      {"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"}
+    ]}
+  ]
+}
