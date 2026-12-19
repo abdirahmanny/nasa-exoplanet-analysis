@@ -1,5 +1,15 @@
 # Atlas V2 frontend
 
-The redesigned Next.js application starts in Stage 7. Until then, the root Streamlit app remains the V1 presentation layer.
+Next.js / TypeScript static export. Node.js >=22. From this directory:
 
-See [Design](../docs/DESIGN.md) and [Architecture](../docs/ARCHITECTURE.md) for the agreed visual and data contracts. No Node dependencies or frontend hosting resources are needed for Stage 1.
+```bash
+npm ci
+npm run dev
+npm test
+npm run typecheck
+npm run build
+```
+
+Dev and build copy the complete derived publication from the repository's data directory; no API host or account is required. Optional `NEXT_PUBLIC_ATLAS_API_URL` enables the remote read-only API bundle with a bounded timeout and full local fallback. The browser verifies snapshot coherence and uses the same feature components and scenario factors as Python. No request-time training.
+
+The production output is `out/`. The stage-7 shell has four routes, responsive navigation, loading/error/retry states, dark original Atlas palette, keyboard focus and reduced-motion support. Later stages fill out the homepage, explorer and observatory.

@@ -71,3 +71,7 @@ CPU-only K-means and DBSCAN comparison, PCA, profiles, silhouette and subsample 
 ## Stage 6 verification
 
 Read-only FastAPI, bounded catalog pagination/filters, profile, ranking, cluster and quality endpoints and a coherent compressed full-data bundle. Three API tests passed; lightweight rank serving matches NumPy scores and sensitivity across default and custom weights. See [API.md](API.md).
+
+## Stage 7 verification
+
+Next.js 16.5.3/React 19/TypeScript static export, responsive navigation, shared complete-data provider, optional API with bounded-timeout local fallback, browser rank calculations, and two data unit tests. Typecheck and production build passed. Browser launch using the system Chromium wrapper was blocked by a missing executable; full interaction checks are deferred to Stage 10.
