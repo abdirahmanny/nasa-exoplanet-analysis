@@ -1,5 +1,4 @@
+-r backend/requirements.txt
+matplotlib==3.10.8
 streamlit
-pandas
-numpy
-matplotlib
 plotly

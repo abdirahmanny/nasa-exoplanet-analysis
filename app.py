@@ -1,8 +1,10 @@
 
 import streamlit as st
 import pandas as pd
-import numpy as np
 import plotly.express as px
+
+from backend.app.catalog import DATA_DIR, PROJECT_ROOT, analyze_catalog, load_catalog
+from backend.app.preprocessing.screening import MAX_RADIUS, MIN_INSOLATION, MAX_INSOLATION
 
 st.set_page_config(
     page_title="Exoplanet Explorer",
@@ -20,330 +22,28 @@ MUTED = "#8493B5"
 GRID = "#263249"
 
 # Custom styling and background animations
-st.html("""
-<style>
-
-.stApp {
-    background: radial-gradient(
-        ellipse at bottom,
-        #172238 0%,
-        #0B0F19 50%,
-        #05070D 100%
-    );
-    color: #C3CEEB;
-}
-
-/* Animated background stars */
-.stApp::before,
-.stApp::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-}
-
-.stApp::before {
-    background-image:
-        radial-gradient(1px 1px at 25px 40px, white 99%, transparent),
-        radial-gradient(1px 1px at 120px 160px, #C3CEEB 99%, transparent),
-        radial-gradient(1px 1px at 200px 80px, #54699E 99%, transparent),
-        radial-gradient(1px 1px at 70px 210px, white 99%, transparent),
-        radial-gradient(1px 1px at 230px 190px, #C3CEEB 99%, transparent);
-
-    background-size: 280px 280px;
-    opacity: 0.45;
-    animation: starDrift 120s linear infinite;
-}
-
-.stApp::after {
-    background-image:
-        radial-gradient(2px 2px at 80px 120px, #C3CEEB 99%, transparent),
-        radial-gradient(1px 1px at 270px 240px, white 99%, transparent),
-        radial-gradient(1px 1px at 160px 310px, white 99%, transparent);
-
-    background-size: 380px 380px;
-    animation: twinkle 6s ease-in-out infinite alternate;
-}
-
-@keyframes starDrift {
-    from { background-position: 0 0; }
-    to { background-position: 0 -280px; }
-}
-
-@keyframes twinkle {
-    from { opacity: 0.15; }
-    to { opacity: 0.65; }
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes glow {
-    from {
-        text-shadow: 0 0 15px rgba(84, 105, 158, 0.2);
-    }
-    to {
-        text-shadow: 0 0 35px rgba(84, 105, 158, 0.65);
-    }
-}
-
-/* Page layout */
-[data-testid="stHeader"] {
-    background: transparent;
-}
-
-.block-container {
-    max-width: 1500px;
-    padding: 3rem 2rem;
-    margin: 0 auto;
-    box-sizing: border-box;
-    position: relative;
-    z-index: 1;
-    animation: fadeIn 0.8s ease-out;
-}
-
-/* Main header */
-.hero {
-    text-align: center;
-    padding: 65px 20px 55px;
-    margin-bottom: 35px;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(84, 105, 158, 0.14),
-        transparent 70%
-    );
-}
-
-.hero-tag {
-    color: #8493B5;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-}
-
-.hero h1.hero-title {
-    font-size: clamp(42px, 6vw, 76px);
-    font-weight: 800;
-    letter-spacing: -2px;
-    line-height: 1.1;
-    color: #C3CEEB;
-    margin: 0;
-    padding: 0;
-    animation: glow 5s ease-in-out infinite alternate;
-}
-
-.hero-accent {
-    color: #849BCF;
-}
-
-.hero-description {
-    color: #8493B5;
-    font-size: 16px;
-    line-height: 1.8;
-    max-width: 700px;
-    margin: 25px auto;
-}
-
-.hero-line {
-    width: 90px;
-    height: 2px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #C3CEEB,
-        transparent
-    );
-    margin: 30px auto 0;
-}
-
-/* Metric cards */
-[data-testid="stMetric"] {
-    background: linear-gradient(
-        135deg,
-        rgba(21, 27, 43, 0.9),
-        rgba(11, 15, 25, 0.75)
-    );
-
-    border: 1px solid rgba(84, 105, 158, 0.35);
-    border-radius: 16px;
-    padding: 25px 22px;
-    min-height: 125px;
-    backdrop-filter: blur(12px);
-
-    transition:
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-[data-testid="stMetric"]:hover {
-    transform: translateY(-5px);
-    border-color: #54699E;
-    box-shadow: 0 8px 30px rgba(84, 105, 158, 0.2);
-}
-
-[data-testid="stMetricLabel"] {
-    color: #8493B5;
-}
-
-[data-testid="stMetricValue"] {
-    color: #C3CEEB;
-    font-size: 36px;
-    font-weight: 700;
-}
-
-/* Charts and tables */
-[data-testid="stPlotlyChart"] {
-    background: rgba(21, 27, 43, 0.7);
-    border: 1px solid rgba(84, 105, 158, 0.25);
-    border-radius: 16px;
-    padding: 10px;
-    backdrop-filter: blur(8px);
-}
-
-[data-testid="stDataFrame"] {
-    border: 1px solid rgba(84, 105, 158, 0.35);
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-[data-testid="stTextInput"] input {
-    border-radius: 10px;
-    color: #C3CEEB;
-}
-
-/* Download button */
-.stDownloadButton button {
-    background: linear-gradient(
-        135deg,
-        #54699E,
-        #35466F
-    );
-    color: #E4EBFF;
-    border: 1px solid #7187B8;
-    border-radius: 10px;
-    padding: 10px 25px;
-    font-weight: 600;
-    transition: all 0.3s ease;
-}
-
-.stDownloadButton button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 25px rgba(84, 105, 158, 0.4);
-    border-color: #C3CEEB;
-    color: white;
-}
-
-[data-testid="stExpander"] {
-    background: rgba(21, 27, 43, 0.65);
-    border: 1px solid rgba(84, 105, 158, 0.3);
-    border-radius: 12px;
-    margin-bottom: 12px;
-}
-
-hr {
-    border-color: rgba(84, 105, 158, 0.2);
-    margin: 35px 0;
-}
-
-.footer {
-    text-align: center;
-    padding: 35px 15px;
-    color: #8493B5;
-    font-size: 12px;
-    line-height: 2;
-}
-
-/* Adjust spacing on smaller screens */
-@media (max-width: 768px) {
-    .block-container {
-        padding: 2rem 1rem;
-    }
-
-    .hero {
-        padding: 40px 10px;
-    }
-
-    [data-testid="stMetric"] {
-        padding: 15px;
-    }
-
-    [data-testid="stMetricValue"] {
-        font-size: 26px;
-    }
-}
-
-/* Respect reduced motion preferences */
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
-
-</style>
-""")
+st.html(f"<style>{(PROJECT_ROOT / 'assets' / 'style.css').read_text(encoding='utf-8')}</style>")
 
 
-# Cache datasets to avoid reading CSV files on every rerun
+# Cache by snapshot modification time so refreshed data invalidates results.
 @st.cache_data
-def load_data():
-    df = pd.read_csv("data/exoplanets.csv")
-    ranked_df = pd.read_csv("data/ranked_exoplanets.csv")
-
-    ranked_df = ranked_df.sort_values(
-        "earth_similarity_score"
-    ).reset_index(drop=True)
-
-    return df, ranked_df
+def load_data(snapshot_path, snapshot_version):
+    return analyze_catalog(load_catalog(snapshot_path))
 
 
-df, ranked_df = load_data()
-
-clean_df = df.dropna(subset=["pl_rade", "pl_insol"])
-
-if ranked_df.empty:
-    st.error("No candidate planets were found in the ranked dataset.")
+try:
+    snapshot = DATA_DIR / "exoplanets.csv"
+    result = load_data(snapshot, snapshot.stat().st_mtime_ns)
+except (OSError, ValueError) as exc:
+    st.error(f"Unable to load the exoplanet catalog: {exc}")
     st.stop()
 
+df, clean_df, ranked_df = result.raw, result.clean, result.ranked
+energy_df = result.energy
 
-# Calculate insolation using stellar luminosity and orbital distance
-energy_df = clean_df.dropna(
-    subset=["st_lum", "pl_orbsmax"]
-).copy()
-
-energy_df = energy_df[
-    (energy_df["pl_orbsmax"] > 0) &
-    (energy_df["pl_insol"] > 0)
-].copy()
-
-energy_df["calculated_insol"] = (
-    np.power(10, energy_df["st_lum"]) /
-    np.square(energy_df["pl_orbsmax"])
-)
-
-# Compare calculated insolation with recorded NASA values
-energy_df["percent_difference"] = (
-    np.abs(
-        energy_df["calculated_insol"] -
-        energy_df["pl_insol"]
-    ) / energy_df["pl_insol"]
-) * 100
-
-average_difference = np.mean(energy_df["percent_difference"])
-median_difference = np.median(energy_df["percent_difference"])
+if ranked_df.empty:
+    st.error("No candidate planets were found in the catalog.")
+    st.stop()
 
 
 # Apply consistent styling to both Plotly charts
@@ -609,17 +309,17 @@ with col1:
     radius_range = st.slider(
         "Planetary Radius (Earth Units)",
         min_value=0.0,
-        max_value=1.8,
-        value=(0.0, 1.8),
+        max_value=MAX_RADIUS,
+        value=(0.0, MAX_RADIUS),
         step=0.05
     )
 
 with col2:
     insolation_range = st.slider(
         "Stellar Insolation (Earth Units)",
-        min_value=0.35,
-        max_value=1.5,
-        value=(0.35, 1.5),
+        min_value=MIN_INSOLATION,
+        max_value=MAX_INSOLATION,
+        value=(MIN_INSOLATION, MAX_INSOLATION),
         step=0.05
     )
 
@@ -698,8 +398,8 @@ st.write(
 col1, col2, col3 = st.columns(3)
 
 col1.metric("Planets Compared", f"{len(energy_df):,}")
-col2.metric("Mean Discrepancy", f"{average_difference:.2f}%")
-col3.metric("Median Discrepancy", f"{median_difference:.2f}%")
+col2.metric("Mean Discrepancy", f"{result.insolation.mean_discrepancy:.2f}%" if result.insolation.mean_discrepancy is not None else "N/A")
+col3.metric("Median Discrepancy", f"{result.insolation.median_discrepancy:.2f}%" if result.insolation.median_discrepancy is not None else "N/A")
 
 st.write(
     "The mean discrepancy is influenced by extreme outliers. "
