@@ -79,3 +79,7 @@ Next.js 16.5.3/React 19/TypeScript static export, responsive navigation, shared 
 ## Stage 8 verification
 
 Original cinematic horizon artwork, responsive research-question hero, decorative CSS stars/orbits/comet with reduced-motion support, real snapshot totals and ranked candidate cards. Static build, desktop and mobile browser load/navigation and screenshots verified. See [DESIGN.md](DESIGN.md).
+
+## Stage 9 verification
+
+Full explorer and observatory implemented, including interactive sky/feature/PCA views, profiles, weights, partial uncertainty and sensitivity, model trials, discovery statistics, pipeline status, CSV export and methodology. Typecheck, static build and browser interaction checks passed; desktop/mobile screenshots inspected.

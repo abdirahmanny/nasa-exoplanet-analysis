@@ -49,7 +49,7 @@ export function rankBundle(b:Bundle,weights:number[]):Rank[]{
     return {...r,rank:i+1,v1_rank:v1.get(r.name)??null,best_rank:hist[0],median_rank:hist.length%2?hist[mid]:(hist[mid-1]+hist[mid])/2,worst_rank:hist.at(-1)!,top10_fraction:hist.filter(x=>x<=10).length/hist.length};
   });
 }
-export const fmt=(v:Scalar|undefined,digits=2)=>v===null||v===undefined?"—":typeof v==="number"?v.toLocaleString("en-US",{maximumFractionDigits:digits}):v;
+export const fmt=(v:Scalar|undefined,digits=2)=>v===null||v===undefined?"—":typeof v==="number"?(v!==0&&Math.abs(v)<10**(-digits)?v.toExponential(1):v.toLocaleString("en-US",{maximumFractionDigits:digits})):v;
 export const percent=(v:number,digits=0)=>`${(v*100).toFixed(digits)}%`;
 export function download(name:string,content:string,type="text/csv"){
   const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
