@@ -8,7 +8,7 @@ export default function Home(){
  const {bundle,planets}=useData();
  const featured=useMemo(()=>bundle?rankBundle(bundle,bundle.ranking.defaults).slice(0,3):[],[bundle]);
  const lookup=useMemo(()=>new Map(planets.map(p=>[p.pl_name,p])),[planets]);
- return <>
+ return <div className="gateway-home">
  <section className="hero" aria-labelledby="hero-title">
    <div className="hero-scene" aria-hidden="true"/>
    <div className="hero-shade" aria-hidden="true"/>
@@ -27,5 +27,5 @@ export default function Home(){
  <div className="feature-grid">{featured.map(r=>{const p=lookup.get(r.name);return <Link key={r.name} href={"/analysis/?planet="+encodeURIComponent(r.name)} className="feature-card"><div className="feature-top"><span className="mono muted">RANK {String(r.rank).padStart(2,"0")}</span><ArrowUpRight size={18}/></div><div className="feature-title"><h3>{r.name}</h3><span className="score-number">{r.score.toFixed(1)}<small>/100</small></span></div><div className="score-track"><i style={{width:r.score+"%"}}/></div><div className="feature-properties"><div><span>Radius</span><strong>{fmt(p?.pl_rade)} R⊕</strong></div><div><span>Stellar flux</span><strong>{fmt(p?.pl_insol)} S⊕</strong></div><div><span>Coverage</span><strong>{Math.round(r.coverage*100)}%</strong></div></div></Link>})}</div>
  <p className="home-note">Similarity scores are exploratory, not probabilities of habitability. <Link href="/methodology/">Read the methodology.</Link></p></section>
  <section className="home-section pipeline-home"><div className="section-heading"><div><h2>From catalog to discovery</h2><p>A reproducible analytical workflow, built on open data.</p></div></div><div className="process-grid">{[[Database,"NASA catalog","Ingest, validate and preserve complete snapshots."],[Layers,"Similarity engine","Compare planetary measurements and account for incomplete data."],[ChartScatter,"Machine learning","Evaluate K-means and DBSCAN; visualize patterns with PCA."]].map(([Icon,title,desc])=>{const I=Icon as typeof Orbit;return <div className="process-item" key={title as string}><I size={24} strokeWidth={1.4}/><h3>{title as string}</h3><p>{desc as string}</p></div>})}</div></section>
- </>;
+ </div>;
 }

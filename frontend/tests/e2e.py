@@ -49,8 +49,12 @@ def run():
         page.get_by_text(first["name"],exact=True).wait_for()
         page.get_by_text("API connected",exact=True).wait_for()
         assert float(page.locator(".hero-scene").evaluate("(e)=>parseFloat(getComputedStyle(e).animationDuration)"))<.1
+        assert page.locator(".site-nav-gateway").count()==1
+        assert page.locator(".hero-bottom .hero-stat").count()==4
+        assert page.locator(".hero").evaluate("(e)=>parseFloat(getComputedStyle(e).borderRadius)")>=20
         page.get_by_role("link",name="Open observatory").click()
         page.get_by_role("heading",name=first["name"],exact=True).wait_for()
+        assert page.locator(".site-nav-gateway").count()==0
         assert str(round(first["score"],1)) in page.locator(".profile-score strong").inner_text()
         page.get_by_role("button",name="Features",exact=True).click()
         page.get_by_text("LOG / LOG").wait_for()
@@ -89,6 +93,11 @@ def run():
         offline.goto(root+"/explorer/")
         offline.get_by_text(f"{rows:,} of {rows:,} records").wait_for()
         offline.set_viewport_size({"width":390,"height":844})
+        offline.goto(root+"/")
+        offline.get_by_role("heading",name="Beyond Earth, could life exist?").wait_for()
+        offline.get_by_text(first["name"],exact=True).wait_for()
+        assert offline.locator("body").evaluate("(e)=>e.scrollWidth")<=390
+        assert offline.locator(".hero-bottom").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==2
         offline.get_by_role("button",name="Open navigation").click()
         offline.get_by_role("link",name="Observatory",exact=True).click()
         offline.get_by_role("heading",name=first["name"],exact=True).wait_for()
