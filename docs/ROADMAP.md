@@ -75,3 +75,7 @@ Read-only FastAPI, bounded catalog pagination/filters, profile, ranking, cluster
 ## Stage 7 verification
 
 Next.js 16.5.3/React 19/TypeScript static export, responsive navigation, shared complete-data provider, optional API with bounded-timeout local fallback, browser rank calculations, and two data unit tests. Typecheck and production build passed. Browser launch using the system Chromium wrapper was blocked by a missing executable; full interaction checks are deferred to Stage 10.
+
+## Stage 8 verification
+
+Original cinematic horizon artwork, responsive research-question hero, decorative CSS stars/orbits/comet with reduced-motion support, real snapshot totals and ranked candidate cards. Static build, desktop and mobile browser load/navigation and screenshots verified. See [DESIGN.md](DESIGN.md).

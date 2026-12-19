@@ -48,3 +48,9 @@ Dark ink panels, restrained borders, readable typography, monospaced numeric val
 - Use React/Next.js, Tailwind, Motion and selective Plotly/Three.js rendering. Keep expensive WebGL offscreen or lazy-loaded, and provide a usable non-WebGL view.
 
 Exact layout, typography and artwork will be reviewed before Stages 7–9.
+
+## Stage 8 delivered
+
+Original wide illustrative artwork at `frontend/public/atlas-horizon.webp` (1774 × 887, ~65 KiB), generated with the built-in image generation tool. Prompt: cinematic original exoplanet observatory hero; deep ink blue space, a dark blue-grey planet at right with icy muted atmospheric crescent, a barren curved rocky horizon at bottom, realistic astronomical film texture, dark left-side text space, no text/logos/overlays, original Atlas palette. It is labeled as an artist illustration, not an observed world. Motion uses CSS scene drift, orbital lines, drifting decorative stars and occasional comet with reduced-motion override. No video, paid service, or external font requests.
+
+Desktop (1440×900) and mobile (390×844) static production screenshots inspected; full-data load and mobile navigation passed using local headless Chromium. Typecheck and production build passed.
