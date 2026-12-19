@@ -37,7 +37,7 @@ def create_figures(ranked_df, figures_dir: Path, show: bool = True) -> None:
     })
 
 
-    # 1. EXOPLANET SCATTER PLOT
+    # Exoplanet scatter plot
 
     fig, ax = plt.subplots(figsize=(11, 7))
 
@@ -91,7 +91,7 @@ def create_figures(ranked_df, figures_dir: Path, show: bool = True) -> None:
         plt.show()
     plt.close(fig)
 
-    # 2. TOP 10 EXOPLANET RANKINGS
+    # Top 10 exoplanet rankings
 
     top10 = ranked_df.head(10)
 

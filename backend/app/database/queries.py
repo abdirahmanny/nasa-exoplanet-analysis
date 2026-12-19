@@ -1,4 +1,4 @@
-"""Parameterized catalog queries for the future read API."""
+"""Parameterized catalog queries."""
 
 import math
 

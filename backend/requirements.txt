@@ -1,4 +1,4 @@
 -c constraints-py312.txt
-# Stage 1 numerical dependencies verified on Python 3.12.
+# Numerical dependencies (Python 3.12).
 numpy==2.3.5
 pandas==2.2.3
