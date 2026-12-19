@@ -4,7 +4,7 @@ Atlas is an exoplanet analytics project using NASA Exoplanet Archive data to exp
 
 **Live V1:** [Exoplanet Explorer](https://exploringexoplanets.streamlit.app/).
 
-V2 is being developed on `atlas-v2`. Stages 1–4 implement shared analytical modules, a PostgreSQL-backed catalog, live NASA TAP ingestion, validation, run history, compressed full-data snapshots and configurable multi-feature ranking with uncertainty and sensitivity analysis. The scheduled workflow is prepared; ML, FastAPI and the redesigned Next.js frontend remain planned.
+V2 is being developed on `atlas-v2`. Stages 1–5 implement shared analytical modules, a PostgreSQL-backed catalog, live NASA TAP ingestion, validation, run history, compressed full-data snapshots and configurable multi-feature ranking with uncertainty and sensitivity analysis. CPU-only clustering, PCA and model evaluation are implemented; FastAPI and Next.js remain planned. The scheduled workflow is prepared.
 
 ## Run the existing application
 
@@ -67,6 +67,15 @@ python -m backend.app.analytics.report --weights 30 40 15 15 --output reports/an
 ```
 
 The report computes scores from the verified full publication, with missingness coverage, partial uncertainty bounds, V1 comparison and reproducible weight scenarios. Add `--include-catalog` to export every planet. See [Analytical engine](docs/ANALYTICS.md) for the model assumptions and verification.
+
+## Train clustering models
+
+```bash
+python -m pip install -r backend/requirements-ml.txt
+python -m backend.app.ml.train
+```
+
+See [ML methodology and results](docs/ML.md). The complete model publication is bundled for offline serving.
 
 ## Original snapshot results
 

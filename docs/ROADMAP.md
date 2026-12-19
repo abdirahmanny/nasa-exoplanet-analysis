@@ -63,3 +63,7 @@ PostgreSQL query supplies the same inputs. All 26 offline and 23 database-suite
 tests passed, including SQL/file parity across all 6,488 records. The model is
 an exploratory heuristic rather than a validated habitability score.
 See [ANALYTICS.md](ANALYTICS.md).
+
+## Stage 5 verification
+
+CPU-only K-means and DBSCAN comparison, PCA, profiles, silhouette and subsample ARI stability implemented. 5,775 eligible records; selected K-means k=2, silhouette 0.4179, mean ARI 0.9927. DBSCAN did not pass acceptance. 30 offline tests passed. See [ML.md](ML.md).
