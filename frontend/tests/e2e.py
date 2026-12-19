@@ -47,23 +47,24 @@ def run():
         errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(root+"/")
         page.get_by_text(first["name"],exact=True).wait_for()
-        page.get_by_text("API connected",exact=True).wait_for()
+        page.get_by_text("Live API",exact=True).wait_for()
         assert float(page.locator(".hero-scene").evaluate("(e)=>parseFloat(getComputedStyle(e).animationDuration)"))<.1
         assert page.locator(".site-nav-gateway").count()==1
         assert page.locator(".hero-bottom .hero-stat").count()==4
         assert page.locator(".hero").evaluate("(e)=>parseFloat(getComputedStyle(e).borderRadius)")>=20
         page.get_by_role("link",name="Open observatory").click()
         page.get_by_role("heading",name=first["name"],exact=True).wait_for()
-        assert page.locator(".site-nav-gateway").count()==0
+        page.locator(".site-nav-gateway").wait_for(state="detached")
         assert str(round(first["score"],1)) in page.locator(".profile-score strong").inner_text()
-        page.get_by_role("button",name="Features",exact=True).click()
+        page.get_by_role("button",name="Earth comparison",exact=True).click()
         page.get_by_text("LOG / LOG").wait_for()
         page.get_by_role("tab",name="Clustering",exact=True).click()
         page.get_by_role("heading",name="Model evaluation").wait_for()
-        page.locator(".rank-row").filter(has_text=second["name"]).first.click()
-        page.get_by_role("heading",name=second["name"],exact=True).wait_for()
+        assert page.locator(".sky-panel").count()==0
         page.get_by_role("tab",name="Similarity",exact=True).click()
         page.get_by_role("heading",name="Score decomposition").wait_for()
+        page.get_by_role("button",name=second["name"],exact=True).click()
+        page.get_by_text(second["name"]+" · weighted contributions",exact=True).wait_for()
         page.get_by_role("slider",name="Planet radius").fill("90")
         page.get_by_role("button",name="Reset weights").click()
         with page.expect_download() as download:page.get_by_role("button",name="CSV",exact=True).click()
@@ -72,11 +73,15 @@ def run():
         page.get_by_role("heading",name="Discovery timeline").wait_for()
         page.get_by_role("tab",name="Data pipeline",exact=True).click()
         page.get_by_role("heading",name="Ingestion history").wait_for()
+        page.get_by_role("link",name="Top candidates",exact=True).click()
+        page.get_by_role("heading",name=first["name"],exact=True).wait_for()
+        assert page.locator(".runner-up").count()==2
+        assert page.locator(".candidate-portrait").count()==1
         page.goto(root+"/explorer/")
         page.get_by_text(f"{rows:,} of {rows:,} records").wait_for()
-        first_page=page.locator(".planet-name").first.inner_text()
-        page.get_by_role("button",name="Next page").click()
-        assert page.locator(".planet-name").first.inner_text()!=first_page
+        before=page.locator(".planet-name").count()
+        page.locator(".catalog-viewport").evaluate("(e)=>{e.scrollTop=e.scrollHeight}")
+        page.wait_for_function("(n)=>document.querySelectorAll('.planet-name').length>n",arg=before)
         page.get_by_role("textbox",name="Search planets or host stars").fill(second["name"])
         page.locator(".planet-name").filter(has_text=second["name"]).first.click()
         page.get_by_role("heading",name=second["name"],exact=True).wait_for()
@@ -87,7 +92,7 @@ def run():
         offline.on("pageerror",lambda e:errors.append(str(e)))
         offline.route("http://127.0.0.1:8766/v1/bundle",lambda route:route.abort())
         offline.goto(root+"/analysis/")
-        offline.get_by_text("Catalog snapshot",exact=True).wait_for()
+        offline.get_by_text("NASA data · "+bundle["fetched_at"][:10],exact=True).wait_for()
         offline.get_by_role("heading",name=first["name"],exact=True).wait_for()
         assert str(round(first["score"],1)) in offline.locator(".profile-score strong").inner_text()
         offline.goto(root+"/explorer/")
@@ -100,6 +105,9 @@ def run():
         assert offline.locator(".hero-bottom").evaluate("(e)=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==2
         offline.get_by_role("button",name="Open navigation").click()
         offline.get_by_role("link",name="Observatory",exact=True).click()
+        offline.get_by_role("heading",name=first["name"],exact=True).wait_for()
+        assert offline.locator("body").evaluate("(e)=>e.scrollWidth")<=390
+        offline.goto(root+"/candidates/")
         offline.get_by_role("heading",name=first["name"],exact=True).wait_for()
         assert offline.locator("body").evaluate("(e)=>e.scrollWidth")<=390
         assert not errors,errors

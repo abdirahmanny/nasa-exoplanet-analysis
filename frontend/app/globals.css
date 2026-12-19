@@ -142,3 +142,49 @@ body:has(.gateway-home){
 .legend-triangle{display:inline-block;width:8px;height:8px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#aabbd8;flex-shrink:0}
 @media(min-width:1041px){.observatory-page{padding-top:25px}.obs-header .page-heading{margin-bottom:14px}.obs-header h1{font-size:38px}.obs-summary{min-height:49px;margin-bottom:10px}.obs-summary>div{padding:9px 18px}.obs-tabs{margin-bottom:10px}.obs-tabs button{padding:9px 15px}.plot-frame canvas{height:clamp(365px,32vw,450px)}.target-panel .measure-list>div{padding:5px 0}.target-panel .profile-score{margin:13px 0 10px}.target-panel .profile-identity h2{font-size:22px}.target-panel .target-search{margin-bottom:13px}.target-panel .profile-identity .eyebrow{margin-bottom:7px}.ranking-list{max-height:410px}}
 .observatory-page{isolation:isolate;position:relative}.observatory-atmosphere{pointer-events:none;position:absolute;inset:0 0 auto;height:290px;overflow:hidden;z-index:-1;opacity:.7;background-image:radial-gradient(1px 1px at 12% 21%,#a9bbdf90 70%,transparent),radial-gradient(1px 1px at 58% 47%,#a9bbdf70 70%,transparent),radial-gradient(1px 1px at 86% 17%,#a9bbdf90 70%,transparent);background-size:330px 240px;mask-image:linear-gradient(#000,transparent)}.observatory-atmosphere i{position:absolute;right:-10%;top:-60%;width:550px;height:310px;border:1px solid #536b992a;border-radius:50%;transform:rotate(-24deg)}.observatory-atmosphere b{position:absolute;left:-15%;top:38%;width:75px;height:1px;background:linear-gradient(90deg,transparent,#b6c8ef);transform:rotate(-17deg);animation:comet-pass 27s linear infinite;opacity:0}
+
+/* Shared observatory atmosphere and browsing views */
+.space-page{position:relative;isolation:isolate}
+.space-page .observatory-atmosphere{height:540px;opacity:.95;background-size:270px 220px}
+.space-page .observatory-atmosphere i{right:-6%;top:-30%;width:760px;height:430px;border-color:#8194c24a}
+.space-page .panel{background:linear-gradient(135deg,#1b263bdf,#131b2be8 58%,#151b2bd9);border-color:#34435f}
+.catalog-viewport{max-height:clamp(330px,66vh,720px);overflow:auto;scrollbar-width:thin;scrollbar-color:#54699e #111725}
+.catalog-viewport thead th{position:sticky;top:0;z-index:2;background:#172137}
+.catalog-sentinel{height:2px}
+.catalog-progress{display:flex;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+@media(min-width:761px){.catalog-profile{position:sticky;top:16px}}
+.obs-tabs{position:sticky;top:0;z-index:9;background:#101827f5;backdrop-filter:blur(14px)}
+.observatory-page .analysis-details>.detail-grid{margin-top:14px}
+.earth-legend{background:transparent;border:1px solid #e6ebf9}
+.candidates-page{max-width:1320px}
+.candidate-winner{padding:0;overflow:hidden;border-radius:18px;scroll-margin-top:22px}
+.candidate-portrait{position:relative;display:flex;align-items:center;min-height:330px;padding:46px;background-size:cover;background-position:center}
+.candidate-portrait h2{font-size:clamp(32px,5vw,62px);letter-spacing:-.04em;margin:12px 0;color:#edf3ff}
+.candidate-portrait p{color:#c3ceeb}
+.winner-score{display:block;font-size:clamp(28px,4vw,47px);line-height:1.25;color:#d6e3ff;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+.winner-score small{font-size:14px;color:#a7b6d4}
+.candidate-art-note{position:absolute;bottom:15px;right:20px;font-size:10px;color:#bac9e3;background:#0b1322a0;padding:4px 7px;border-radius:4px}
+.candidate-body{padding:25px 32px}
+.candidate-measures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.candidate-measures>div{padding:15px;background:#101a2aaa;border:1px solid #394965;border-radius:9px;display:flex;flex-direction:column;gap:5px}
+.candidate-measures span,.candidate-measures small{color:#a6b8da;font-size:11px}
+.candidate-measures strong{font-size:20px;font-weight:400;color:#e0e7fb}
+.candidate-measures .score-track{margin:4px 0}
+.candidate-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;margin:20px 0}
+.candidate-facts dd{text-align:right;overflow-wrap:anywhere}
+.runner-up-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.runner-up{padding:25px;border-radius:15px;scroll-margin-top:22px}
+.candidate-title{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:20px}
+.candidate-title h2{font-size:26px;margin-top:6px}
+.runner-up .winner-score{font-size:30px}
+.runner-up .candidate-facts{grid-template-columns:1fr}
+.ranking-change{margin-top:20px;border-radius:15px;padding:24px}
+.ranking-change p{margin:12px 0 17px;max-width:1000px;line-height:1.7}
+@media(max-width:1000px){.site-nav:not(.site-nav-gateway){gap:12px}.nav-links{gap:15px}}
+@media(max-width:760px){.runner-up-grid{grid-template-columns:1fr}.candidate-portrait{min-height:260px;padding:24px}.candidate-body,.runner-up{padding:19px}.candidate-facts{grid-template-columns:1fr}.catalog-progress{font-size:11px}.plot-toolbar .segmented{flex-wrap:wrap}.space-page .observatory-atmosphere i{width:520px;height:290px}}
+@media(max-width:420px){.candidate-measures{gap:8px}.candidate-measures>div{padding:10px}.candidate-measures strong{font-size:17px}.candidate-title h2{font-size:22px}.candidate-title .winner-score{font-size:25px}.nav-links{gap:0}}
+
+.candidate-portrait{background-color:#0b1322;background-size:cover,auto 100%;background-position:center,right center;background-repeat:no-repeat}
+.candidate-summary{font-size:14px;line-height:1.65;margin-bottom:18px;color:#b4c4df}
+.chart-guide{margin:0 0 12px;font-size:12px;color:#acbddb;line-height:1.55}
+@media(max-width:660px){.candidate-portrait{background-size:cover,auto 100%;background-position:center,70% center}}
