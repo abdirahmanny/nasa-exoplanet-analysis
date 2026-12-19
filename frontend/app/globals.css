@@ -163,7 +163,6 @@ body:has(.gateway-home){
 .candidate-portrait p{color:#c3ceeb}
 .winner-score{display:block;font-size:clamp(28px,4vw,47px);line-height:1.25;color:#d6e3ff;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
 .winner-score small{font-size:14px;color:#a7b6d4}
-.candidate-art-note{position:absolute;bottom:15px;right:20px;font-size:10px;color:#bac9e3;background:#0b1322a0;padding:4px 7px;border-radius:4px}
 .candidate-body{padding:25px 32px}
 .candidate-measures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .candidate-measures>div{padding:15px;background:#101a2aaa;border:1px solid #394965;border-radius:9px;display:flex;flex-direction:column;gap:5px}
