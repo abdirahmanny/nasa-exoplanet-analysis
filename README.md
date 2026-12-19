@@ -4,7 +4,7 @@ Atlas is an exoplanet analytics project using NASA Exoplanet Archive data to exp
 
 **Live V1:** [Exoplanet Explorer](https://exploringexoplanets.streamlit.app/).
 
-V2 is being developed on `atlas-v2`. Stages 1–5 implement shared analytical modules, a PostgreSQL-backed catalog, live NASA TAP ingestion, validation, run history, compressed full-data snapshots and configurable multi-feature ranking with uncertainty and sensitivity analysis. CPU-only clustering, PCA and model evaluation are implemented; FastAPI and Next.js remain planned. The scheduled workflow is prepared.
+V2 is being developed on `atlas-v2`. Stages 1–6 implement shared analytical modules, a PostgreSQL-backed catalog, live NASA TAP ingestion, validation, run history, compressed full-data snapshots and configurable multi-feature ranking with uncertainty and sensitivity analysis. CPU-only clustering, PCA and model evaluation are implemented; a complete read-only FastAPI service is implemented; Next.js remains planned. The scheduled workflow is prepared.
 
 ## Run the existing application
 
@@ -76,6 +76,15 @@ python -m backend.app.ml.train
 ```
 
 See [ML methodology and results](docs/ML.md). The complete model publication is bundled for offline serving.
+
+## Run the read API
+
+```bash
+python -m pip install -r backend/requirements-api.txt
+python -m uvicorn backend.app.api.main:app --host 127.0.0.1 --port 8000
+```
+
+Visit http://127.0.0.1:8000/docs. See [API design](docs/API.md); no database or ML dependency is needed by the serving process. To refresh the entire V2 publication, install the database and ML requirements and run `python -m backend.app.api.refresh_all`.
 
 ## Original snapshot results
 

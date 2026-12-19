@@ -67,3 +67,7 @@ See [ANALYTICS.md](ANALYTICS.md).
 ## Stage 5 verification
 
 CPU-only K-means and DBSCAN comparison, PCA, profiles, silhouette and subsample ARI stability implemented. 5,775 eligible records; selected K-means k=2, silhouette 0.4179, mean ARI 0.9927. DBSCAN did not pass acceptance. 30 offline tests passed. See [ML.md](ML.md).
+
+## Stage 6 verification
+
+Read-only FastAPI, bounded catalog pagination/filters, profile, ranking, cluster and quality endpoints and a coherent compressed full-data bundle. Three API tests passed; lightweight rank serving matches NumPy scores and sensitivity across default and custom weights. See [API.md](API.md).
