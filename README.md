@@ -4,7 +4,7 @@ Atlas is an exoplanet analytics project using NASA Exoplanet Archive data to exp
 
 **Live V1:** [Exoplanet Explorer](https://exploringexoplanets.streamlit.app/).
 
-V2 is being developed on `atlas-v2`. Stages 1 and 2 implement shared analytical modules and a PostgreSQL-backed catalog. Scheduled NASA ingestion, ML, FastAPI and the redesigned Next.js frontend remain planned.
+V2 is being developed on `atlas-v2`. Stages 1–3 implement shared analytical modules, a PostgreSQL-backed catalog, live NASA TAP ingestion, validation, run history and compressed full-data snapshots. The scheduled workflow is prepared; ML, FastAPI and the redesigned Next.js frontend remain planned.
 
 ## Run the existing application
 
@@ -54,6 +54,10 @@ On macOS/Linux, use `export ATLAS_DATABASE_URL=postgresql://atlas:atlas_dev@127.
 The seed command applies migrations and imports the checked-in CSV. Rerunning it is safe. The report runs SQL queries against PostgreSQL, not the exported ranking CSV. Tests create and remove only their own isolated schema; use a disposable local database. Stop the container with `docker compose down` (the volume is retained).
 
 See [Database design and verification](docs/DATABASE.md). The existing Streamlit interface still reads the local snapshot until the new API and frontend are integrated.
+
+## Refresh NASA data
+
+With the database environment configured as above, run `python -m backend.app.ingestion`. The validated full catalog is published locally in `data/published/snapshot.json.gz` with run history alongside it. See [Ingestion and recovery](docs/INGESTION.md) for the query, quality checks, and zero-cost scheduled workflow.
 
 ## Original snapshot results
 

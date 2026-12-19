@@ -68,9 +68,9 @@ class DatabaseTests(unittest.TestCase):
             cls.conn.close()
 
     def test_migrations_are_repeatable(self):
-        self.assertEqual(self.applied, ["001_catalog.sql"])
+        self.assertEqual(self.applied, ["001_catalog.sql", "002_ingestion.sql"])
         self.assertEqual(apply_migrations(self.conn), [])
-        self.assertEqual(self.conn.execute("SELECT count(*) FROM schema_migrations").fetchone()[0], 1)
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM schema_migrations").fetchone()[0], 2)
 
     def test_migration_checksum_rejects_edited_file(self):
         with tempfile.TemporaryDirectory() as directory:

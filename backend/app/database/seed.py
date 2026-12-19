@@ -17,7 +17,9 @@ NUMERIC_COLUMNS = ("pl_rade", "pl_insol", "pl_orbsmax", "st_lum", "st_teff", "pl
 
 
 def parse_snapshot(raw: bytes) -> list[tuple]:
-    reader = csv.DictReader(StringIO(raw.decode("utf-8-sig")))
+    reader = csv.DictReader(StringIO(raw.decode("utf-8-sig")), strict=True)
+    if len(reader.fieldnames or []) != len(set(reader.fieldnames or [])):
+        raise ValueError("Duplicate CSV headers")
     required = {"pl_name", *NUMERIC_COLUMNS}
     missing = required - set(reader.fieldnames or [])
     if missing:
@@ -52,7 +54,10 @@ def parse_snapshot(raw: bytes) -> list[tuple]:
 
 
 def import_snapshot(conn: psycopg.Connection, path: Path) -> str:
-    raw = path.read_bytes()
+    return import_snapshot_bytes(conn, path.read_bytes(), path.name)
+
+
+def import_snapshot_bytes(conn: psycopg.Connection, raw: bytes, source_name: str) -> str:
     snapshot_id = sha256(raw).hexdigest()
     records = parse_snapshot(raw)
 
@@ -64,7 +69,7 @@ def import_snapshot(conn: psycopg.Connection, path: Path) -> str:
             VALUES (%s, %s, %s)
             ON CONFLICT (snapshot_id) DO NOTHING
             RETURNING snapshot_id
-        """, (snapshot_id, path.name, len(records))).fetchone()
+        """, (snapshot_id, source_name, len(records))).fetchone()
 
         if inserted:
             with conn.cursor() as cur:

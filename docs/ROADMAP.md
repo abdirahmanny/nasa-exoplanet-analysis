@@ -43,3 +43,12 @@ startup was not exercised here. No hosted database or paid resources were create
 The historical CSV has no host names: those relationships remain NULL until Stage 3
 adds explicit archive host identifiers. Live NASA retrieval, scheduling, run logs,
 and published snapshots are out of scope for Stage 2.
+
+## Stage 3 verification
+
+Live NASA TAP ingestion retrieved 6,488 planets across 4,877 explicit host stars
+on December 18, 2026. Extended archive fields, strict validation, checksummed
+portable compressed snapshots, transactional idempotent import, and bounded
+refresh history are implemented. All 22 database/ingestion tests and 10 original
+analytical tests passed. A weekly public-runner workflow is prepared but has
+not run on GitHub and remains inactive on the V2 branch. See [INGESTION.md](INGESTION.md).

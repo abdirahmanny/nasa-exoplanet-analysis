@@ -37,6 +37,10 @@ PostgreSQL stores stable planet identities, optional explicit host identities, i
 
 The original Streamlit app is still the V1 presentation layer; the database is a working V2 backend component, not yet wired into the public application.
 
+## Stage 3 (implemented)
+
+Live NASA TAP retrieval validates the count, selected schema, field ranges, and historical catalog size before transactional import. An extended details table and ingestion run log retain typed values and quality metrics. The gzip JSON publication bundles the complete canonical CSV and its provenance; atomic file replacement preserves the last valid catalog on failed refreshes. A bounded public-runner workflow is prepared but inactive on the V2 branch. See [INGESTION.md](INGESTION.md).
+
 ## V2 target (planned)
 
 ```text
