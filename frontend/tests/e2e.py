@@ -110,8 +110,37 @@ def run():
         offline.goto(root+"/candidates/")
         offline.get_by_role("heading",name=first["name"],exact=True).wait_for()
         assert offline.locator("body").evaluate("(e)=>e.scrollWidth")<=390
+        # Decorative motion must not change measured coordinates or block selection.
+        motion=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="no-preference")
+        motion.on("pageerror",lambda e:errors.append(str(e)))
+        motion.goto(root+"/analysis/")
+        motion.get_by_role("heading",name=first["name"],exact=True).wait_for()
+        halo=motion.locator(".selection-halo")
+        halo.wait_for(state="visible")
+        assert motion.locator(".twinkle-star").first.evaluate("(e)=>getComputedStyle(e).animationName")=="starlight"
+        assert motion.locator(".meteor").first.evaluate("(e)=>getComputedStyle(e).animationName")=="meteor-flight"
+        assert motion.locator("body").evaluate("(e)=>getComputedStyle(e,'::after').animationName")=="orbit-drift"
+        position=halo.evaluate("(e)=>[e.style.left,e.style.top]")
+        motion.wait_for_timeout(450)
+        assert halo.evaluate("(e)=>[e.style.left,e.style.top]")==position
+        motion.locator(".rank-row").nth(1).click()
+        motion.get_by_role("heading",name=second["name"],exact=True).wait_for()
+        assert halo.evaluate("(e)=>[e.style.left,e.style.top]")!=position
+        motion.get_by_role("button",name="Earth comparison",exact=True).click()
+        motion.get_by_text("LOG / LOG").wait_for()
+        halo.wait_for(state="visible")
+        motion.get_by_role("tab",name="Statistics",exact=True).click()
+        assert motion.locator(".year-column i").first.evaluate("(e)=>getComputedStyle(e).animationName")=="reveal-column"
+        motion.set_viewport_size({"width":390,"height":844})
+        motion.goto(root+"/candidates/")
+        motion.get_by_role("heading",name=first["name"],exact=True).wait_for()
+        assert motion.locator(".candidate-scene").evaluate("(e)=>getComputedStyle(e).animationName")=="scene-drift"
+        assert motion.locator("body").evaluate("(e)=>e.scrollWidth")<=390
+        motion.emulate_media(reduced_motion="reduce")
+        assert motion.locator(".candidate-scene").evaluate("(e)=>getComputedStyle(e).animationName")=="none"
+        assert motion.locator(".meteor").first.evaluate("(e)=>getComputedStyle(e).display")=="none"
         assert not errors,errors
         browser.close()
-        print("PASS: desktop navigation, charts, weight control, exports, profiles, mobile, reduced motion, API and full snapshot fallback.")
+        print("PASS: desktop navigation, charts, weight control, exports, profiles, mobile, animations, reduced motion, API and full snapshot fallback.")
 
 if __name__=="__main__":run()

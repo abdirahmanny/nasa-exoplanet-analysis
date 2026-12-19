@@ -6,7 +6,7 @@ type Point={name:string;x:number;y:number;candidate:boolean;cluster:number};
 type Mark=Point&{px:number;py:number};
 const hues=["#a7b8e5","#778cbd","#c2a9c5","#8ca6a1","#cca980","#a3a8cc"];
 export function ObservatoryPlot({bundle,planets,selected,onSelect,mode,only}:{bundle:Bundle;planets:Planet[];selected:string;onSelect:(s:string)=>void;mode:ViewMode;only:boolean}){
- const canvas=useRef<HTMLCanvasElement>(null),marks=useRef<Mark[]>([]),[size,setSize]=useState({w:640,h:510}),[hover,setHover]=useState<Mark|null>(null);
+ const canvas=useRef<HTMLCanvasElement>(null),halo=useRef<HTMLSpanElement>(null),marks=useRef<Mark[]>([]),[size,setSize]=useState({w:640,h:510}),[hover,setHover]=useState<Mark|null>(null);
  const candidates=useMemo(()=>new Set(bundle.features.filter(f=>f.candidate).map(f=>f.name)),[bundle]);
  const points=useMemo(()=>{
    const model=bundle.clusters.models.kmeans, labels=new Map(bundle.clusters.points.map((p,i)=>[p.pl_name,model?.labels[i]??-1]));
@@ -20,6 +20,11 @@ export function ObservatoryPlot({bundle,planets,selected,onSelect,mode,only}:{bu
  },[bundle,planets,mode,only,candidates]);
  useEffect(()=>{const c=canvas.current!;const observer=new ResizeObserver(entries=>{const r=entries[0].contentRect;setSize({w:r.width,h:r.height})});observer.observe(c);return()=>observer.disconnect()},[]);
  useEffect(()=>{setHover(null)},[mode,only,selected]);
+ useEffect(()=>{
+   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+   const animation=canvas.current?.animate([{opacity:.35},{opacity:1}],{duration:350,easing:"ease-out"});
+   return()=>animation?.cancel();
+ },[mode]);
  useEffect(()=>{
    const c=canvas.current!,dpr=Math.min(window.devicePixelRatio||1,2),w=size.w,h=size.h;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
    const ctx=c.getContext("2d")!;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);ctx.font="10px ui-monospace, monospace";ctx.textAlign="center";ctx.textBaseline="middle";
@@ -50,11 +55,19 @@ export function ObservatoryPlot({bundle,planets,selected,onSelect,mode,only}:{bu
    ctx.globalAlpha=1;
    if(mode==="features"){const e=project({x:0,y:0,name:"Earth",candidate:false,cluster:-1});{ctx.strokeStyle="#e6ebf9";ctx.strokeRect(e.px-4,e.py-4,8,8);ctx.fillStyle="#c3ceeb";ctx.fillText("Earth",e.px+20,e.py-9)}}
    const chosen=rendered.find(p=>p.name===selected);
+   // The CSS halo follows the projected position without redrawing the plot every frame.
+   if(halo.current){
+     halo.current.hidden=!chosen;
+     if(chosen){
+       halo.current.style.left=chosen.px+"px";
+       halo.current.style.top=chosen.py+"px";
+     }
+   }
    if(chosen){ctx.strokeStyle="#e8efff";ctx.lineWidth=1.5;circle(chosen.px,chosen.py,9);ctx.strokeStyle="#8197ce";circle(chosen.px,chosen.py,15);line(chosen.px-23,chosen.py,chosen.px-13,chosen.py,"#c3ceeb");line(chosen.px+13,chosen.py,chosen.px+23,chosen.py,"#c3ceeb");ctx.font="11px ui-monospace";const label=chosen.name;const labelWidth=ctx.measureText(label).width+14;const lx=Math.min(w-labelWidth/2-3,Math.max(labelWidth/2+3,chosen.px));const ly=Math.max(17,chosen.py-24);ctx.fillStyle="#151b2b";ctx.fillRect(lx-labelWidth/2,ly-10,labelWidth,20);ctx.fillStyle="#e6ebf9";ctx.fillText(label,lx,ly)}
  },[points,mode,selected,size]);
  const nearest=(e:PointerEvent<HTMLCanvasElement>|MouseEvent<HTMLCanvasElement>)=>{const rect=e.currentTarget.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;let best:Mark|null=null,dist=13;for(const p of marks.current){const d=Math.hypot(p.px-x,p.py-y);if(d<dist){dist=d;best=p}}return best};
  const hoveredPlanet=hover?planets.find(p=>p.pl_name===hover.name):null;
- return <div className="plot-frame"><div className="plot-corners" aria-hidden="true"><i/><i/><i/><i/></div><div className="plot-overlay"><span><i className="status-dot"/>{points.length.toLocaleString()} plotted</span><span>{mode==="sky"?"RA / DEC":mode==="pca"?"PCA / 2D":"LOG / LOG"}</span></div><canvas ref={canvas} role="img" aria-label={mode==="sky"?"All-sky polar projection of NASA right ascension and declination. Use the planet selector or candidate list for keyboard selection.":mode==="features"?"Log radius versus stellar flux scatterplot.":"PCA cluster scatterplot."} onPointerMove={e=>setHover(nearest(e))} onPointerLeave={()=>setHover(null)} onClick={e=>{const p=nearest(e);if(p)onSelect(p.name)}} style={{cursor:hover?"pointer":"crosshair"}}/>
+ return <div className="plot-frame"><div className="plot-corners" aria-hidden="true"><i/><i/><i/><i/></div><div className="plot-overlay"><span><i className="status-dot"/>{points.length.toLocaleString()} plotted</span><span>{mode==="sky"?"RA / DEC":mode==="pca"?"PCA / 2D":"LOG / LOG"}</span></div><canvas ref={canvas} role="img" aria-label={mode==="sky"?"All-sky polar projection of NASA right ascension and declination. Use the planet selector or candidate list for keyboard selection.":mode==="features"?"Log radius versus stellar flux scatterplot.":"PCA cluster scatterplot."} onPointerMove={e=>setHover(nearest(e))} onPointerLeave={()=>setHover(null)} onClick={e=>{const p=nearest(e);if(p)onSelect(p.name)}} style={{cursor:hover?"pointer":"crosshair"}}/><span ref={halo} className="selection-halo" aria-hidden="true" hidden/>
  {hover&&<div className="plot-tooltip" style={{left:Math.min(size.w-145,Math.max(5,hover.px+12)),top:Math.min(size.h-56,hover.py+12)}}><strong>{hover.name}</strong><span>{mode==="sky"?"RA "+hover.x.toFixed(1)+"°, Dec "+hover.y.toFixed(1)+"°":mode==="pca"?"PC1 "+hover.x.toFixed(2)+", PC2 "+hover.y.toFixed(2):"Radius "+hoveredPlanet?.pl_rade+", Flux "+hoveredPlanet?.pl_insol}</span></div>}
  <div className="plot-legend">{mode==="pca"?<>{bundle.clusters.models.kmeans?.profiles.map(p=><span key={p.cluster}><i className={p.cluster%3===1?"legend-square":p.cluster%3===2?"legend-triangle":"legend-dot"} style={{background:hues[p.cluster%hues.length]}}/> Cluster {p.cluster}</span>)}</>:<><span><i className="legend-dot dim"/> Catalog</span><span><i className="legend-dot"/> Candidate</span></>}{mode==="features"&&<span><i className="legend-square earth-legend"/> Earth (reference)</span>}<span><i className="legend-ring"/> Selected</span></div></div>;
 }

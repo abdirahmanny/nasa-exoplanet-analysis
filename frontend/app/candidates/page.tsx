@@ -37,7 +37,7 @@ function Candidates() {
   const winnerPlanet=lookup.get(winner.name)!;
   return <>
     <section id="candidate-1" className="candidate-winner panel">
-      <div className="candidate-portrait" style={{backgroundImage: 'linear-gradient(90deg,#0b1322 0%,#0b1322 44%,#0b1322bf 54%,#0b13222a 72%,transparent 100%),url("'+(winner.name==="Kepler-1649 c"?"/atlas-candidate.webp":"/atlas-horizon.webp")+'")'}}>
+      <div className="candidate-portrait"><div aria-hidden="true" className="candidate-scene" style={{backgroundImage: 'linear-gradient(90deg,#0b1322 0%,#0b1322 44%,#0b1322bf 54%,#0b13222a 72%,transparent 100%),url("'+(winner.name==="Kepler-1649 c"?"/atlas-candidate.webp":"/atlas-horizon.webp")+'")'}}/>
         <div><p className="eyebrow">Highest-ranked candidate</p><h2>{winner.name}</h2><p>Earth similarity <strong className="winner-score">{fmt(winner.score,1)}<small>/100</small></strong></p></div>
       </div>
       <div className="candidate-body"><Details planet={winnerPlanet} rank={winner}/></div>

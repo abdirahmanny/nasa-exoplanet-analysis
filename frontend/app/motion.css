@@ -1,0 +1,149 @@
+/* Atmospheric motion is decorative; measured planet positions stay fixed. */
+.space-motion {
+  display: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+body:has(:is(.space-page,.observatory-page)) .space-motion { display: block; }
+
+.twinkle-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #dce9ff;
+  box-shadow: 0 0 7px #a9c7fc;
+  opacity: .55;
+  animation: starlight 5s ease-in-out var(--delay,0s) infinite alternate;
+}
+@keyframes starlight {
+  0%, 15% { opacity: .16; transform: scale(.75); }
+  65%, 100% { opacity: .95; transform: scale(1.2); }
+}
+
+.meteor {
+  position: absolute;
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#a8c4ee70,#e1edff);
+  transform-origin: right center;
+  opacity: 0;
+  animation: meteor-flight 29s linear infinite;
+}
+.meteor::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #e1edff;
+  box-shadow: 0 0 9px #a6c4fc;
+}
+.meteor:first-of-type { top: 12%; left: 12%; animation-delay: -8s; }
+.meteor:last-of-type { top: 44%; left: 42%; animation-delay: -20s; width: 66px; }
+@keyframes meteor-flight {
+  0%, 70% { opacity: 0; transform: translate(0,0) rotate(24deg); }
+  71% { opacity: .8; }
+  77%, 100% { opacity: 0; transform: translate(42vw,18vw) rotate(24deg); }
+}
+
+body:has(:is(.space-page,.observatory-page))::after {
+  animation: orbit-drift 42s ease-in-out infinite alternate;
+}
+@keyframes orbit-drift {
+  from { transform: translate(0,0) rotate(-28deg); opacity: .76; }
+  to { transform: translate(-18px,12px) rotate(-25deg); opacity: 1; }
+}
+.hero-stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 11% 20%,#dce9ff 0 1px,transparent 2px),
+    radial-gradient(circle at 26% 64%,#c3ceeb 0 .8px,transparent 2px),
+    radial-gradient(circle at 40% 12%,#dce9ff 0 1px,transparent 2px),
+    radial-gradient(circle at 68% 18%,#dce9ff 0 1px,transparent 2px),
+    radial-gradient(circle at 88% 75%,#c3ceeb 0 .8px,transparent 2px);
+  animation: starlight 6s ease-in-out infinite alternate;
+}
+.candidate-portrait { isolation: isolate; overflow: hidden; }
+.candidate-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-position: center;
+  background-size: cover;
+  transform-origin: 78% 52%;
+  animation: scene-drift 32s ease-in-out infinite alternate;
+}
+.candidate-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 74% 46%,#90b8ef20,transparent 48%);
+  animation: starlight 12s ease-in-out infinite alternate;
+}
+
+@keyframes enter-view {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+@keyframes reveal-score {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero-content, .page-heading, .analysis-details,
+.catalog-toolbar, .catalog-grid, .method-grid, .candidate-winner,
+.runner-up-grid, .ranking-change, .home-section {
+  animation: enter-view .45s ease-out both;
+}
+.score-track i, .rank-bar i, .horizontal-stat .bar i {
+  transform-origin: left;
+  animation: reveal-score .55s cubic-bezier(.2,.7,.3,1) both;
+  transition: width .28s ease-out;
+}
+@keyframes reveal-column {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+.year-column i {
+  transform-origin: bottom;
+  animation: reveal-column .6s ease-out both;
+}
+.button, .rank-row, .obs-tabs button, .segmented button {
+  transition: background-color .18s, border-color .18s, box-shadow .18s, color .18s;
+}
+@media (hover:hover) {
+  .button:hover { box-shadow: 0 0 19px #91a9e02b; }
+  .feature-card { transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .feature-card:hover { box-shadow: 0 14px 38px #0006,0 0 25px #91a9e025; }
+}
+
+/* Only the marker halo moves; the canvas itself does not shift. */
+.selection-halo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #b3ccff;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: target-pulse 2.8s ease-out infinite;
+}
+@keyframes target-pulse {
+  0% { transform: translate(-50%,-50%) scale(.85); opacity: .7; }
+  80%,100% { transform: translate(-50%,-50%) scale(1.65); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .meteor, .selection-halo { display: none; }
+  .feature-card:hover { transform: none; }
+}
