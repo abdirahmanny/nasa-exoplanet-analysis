@@ -25,9 +25,9 @@ Open http://localhost:3000. No API key or hosted service required.
 - **Explorer:** search, filter, sort, paginate and export the full catalog.
 - **Observatory:** real RA/Dec sky positions, feature scatter, PCA, selected profiles, configurable weights, uncertainty, ranking stability, model evaluation and ingestion history.
 - **Backend:** NASA TAP refresh → transactional PostgreSQL → CPU batch analytics/ML → versioned compressed publication → FastAPI or full browser snapshot.
-- **Verified:** 61 Python/TypeScript tests plus desktop/mobile browser checks and actual full live NASA refresh. See [deployment and verification](docs/DEPLOYMENT.md).
+- **Verified:** 61 Python/TypeScript tests plus desktop/mobile browser checks, [passing GitHub Actions CI](https://github.com/abdirahmanny/nasa-exoplanet-analysis/actions/runs/50446990266), and actual full live NASA refresh. See [deployment and verification](docs/DEPLOYMENT.md).
 
-Public V2 hosting is prepared but not yet verified. Existing V1 stays live. The screenshots above are from the tested static production build.
+Public V2 hosting is prepared; Vercel requires account sign-in before deployment. Existing V1 stays live. The screenshots above are from the tested static production build.
 
 ## Run the legacy Streamlit application
 
