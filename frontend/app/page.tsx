@@ -20,7 +20,6 @@ export default function Home(){
     <p>Explore worlds beyond our solar system. Atlas uses real NASA data to uncover potentially Earth-like planets through scientific analysis and machine learning.</p>
     <div className="hero-actions"><Link href="/explorer/" className="button hero-primary">Explore exoplanets <ArrowRight size={17}/></Link><Link href="/analysis/" className="button hero-secondary">Open observatory <ArrowUpRight size={16}/></Link></div>
    </div>
-   <div className="hero-caption">Artist illustration · not an observed exoplanet</div>
    <div className="hero-bottom"><div className="hero-stat"><span>CONFIRMED PLANETS</span><strong>{bundle?fmt(bundle.quality.rows,0):"—"}</strong></div><div className="hero-stat"><span>HOST STARS</span><strong>{bundle?fmt(bundle.quality.unique_hosts,0):"—"}</strong></div><div className="hero-stat"><span>SCREENED CANDIDATES</span><strong>{bundle?fmt(bundle.ranking.agreement.v2_candidates,0):"—"}</strong></div><div className="hero-stat"><span>SNAPSHOT UPDATED (UTC)</span><strong className="date-stat">{bundle?new Date(bundle.fetched_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}):"—"}</strong></div></div>
  </section>
  <section className="home-section"><div className="section-heading"><div><h2>Promising worlds</h2><p>Leading candidates under Atlas’s default similarity weights.</p></div><Link href="/candidates/" className="text-link">Explore top candidates <ArrowRight size={16}/></Link></div>

@@ -50,6 +50,7 @@ def run():
         page.get_by_text("Live API",exact=True).wait_for()
         assert float(page.locator(".hero-scene").evaluate("(e)=>parseFloat(getComputedStyle(e).animationDuration)"))<.1
         assert page.locator(".site-nav-gateway").count()==1
+        assert page.locator(".hero-caption").count()==0
         assert page.locator(".hero-bottom .hero-stat").count()==4
         assert page.locator(".hero").evaluate("(e)=>parseFloat(getComputedStyle(e).borderRadius)")>=20
         page.get_by_role("link",name="Open observatory").click()
@@ -113,6 +114,11 @@ def run():
         # Decorative motion must not change measured coordinates or block selection.
         motion=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="no-preference")
         motion.on("pageerror",lambda e:errors.append(str(e)))
+        motion.goto(root+"/")
+        motion.get_by_role("heading",name="Beyond Earth, could life exist?").wait_for()
+        assert motion.locator(".hero-scene").evaluate("(e)=>getComputedStyle(e).animationName")=="hero-drift"
+        assert motion.locator(".comet").evaluate("(e)=>getComputedStyle(e).animationName")=="hero-comet"
+        assert motion.locator(".hero-caption").count()==0
         motion.goto(root+"/analysis/")
         motion.get_by_role("heading",name=first["name"],exact=True).wait_for()
         halo=motion.locator(".selection-halo")

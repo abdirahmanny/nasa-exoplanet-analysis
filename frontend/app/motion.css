@@ -59,18 +59,57 @@ body:has(:is(.space-page,.observatory-page))::after {
   from { transform: translate(0,0) rotate(-28deg); opacity: .76; }
   to { transform: translate(-18px,12px) rotate(-25deg); opacity: 1; }
 }
-.hero-stars::after {
+/* The hero has a slightly more visible rhythm than the interior pages. */
+.hero-stars::before, .hero-stars::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 11% 20%,#dce9ff 0 1px,transparent 2px),
-    radial-gradient(circle at 26% 64%,#c3ceeb 0 .8px,transparent 2px),
-    radial-gradient(circle at 40% 12%,#dce9ff 0 1px,transparent 2px),
-    radial-gradient(circle at 68% 18%,#dce9ff 0 1px,transparent 2px),
-    radial-gradient(circle at 88% 75%,#c3ceeb 0 .8px,transparent 2px);
-  animation: starlight 6s ease-in-out infinite alternate;
+  animation: hero-twinkle 3.4s ease-in-out infinite alternate;
 }
+.hero-stars::before {
+  background:
+    radial-gradient(circle at 8% 16%,#dce9ff 0 1px,#a4c4ff48 2px,transparent 5px),
+    radial-gradient(circle at 29% 12%,#c3ceeb 0 1px,transparent 3px),
+    radial-gradient(circle at 46% 29%,#dce9ff 0 1px,#a4c4ff45 2px,transparent 5px),
+    radial-gradient(circle at 62% 7%,#dce9ff 0 1px,transparent 3px),
+    radial-gradient(circle at 89% 21%,#c3ceeb 0 1px,#a4c4ff40 2px,transparent 5px);
+}
+.hero-stars::after {
+  background:
+    radial-gradient(circle at 11% 20%,#dce9ff 0 1px,transparent 3px),
+    radial-gradient(circle at 26% 64%,#c3ceeb 0 .8px,transparent 3px),
+    radial-gradient(circle at 40% 12%,#dce9ff 0 1px,#a4c4ff40 2px,transparent 5px),
+    radial-gradient(circle at 68% 18%,#dce9ff 0 1px,transparent 3px),
+    radial-gradient(circle at 88% 75%,#c3ceeb 0 1px,transparent 3px);
+  animation-duration: 4.7s;
+  animation-delay: -2s;
+}
+@keyframes hero-twinkle {
+  from { opacity: .12; }
+  to { opacity: 1; }
+}
+.hero .orbit-a { animation: hero-orbit-a 24s ease-in-out infinite alternate; }
+.hero .orbit-b { animation: hero-orbit-b 18s ease-in-out infinite alternate; }
+@keyframes hero-orbit-a {
+  from { transform: rotate(-30deg); }
+  to { transform: rotate(-16deg); }
+}
+@keyframes hero-orbit-b {
+  from { transform: rotate(26deg); opacity: .65; }
+  to { transform: translate(-6px,4px) rotate(32deg); opacity: 1; }
+}
+.hero .comet {
+  top: 23%;
+  left: 42%;
+  width: 110px;
+  animation: hero-comet 14s linear infinite;
+}
+@keyframes hero-comet {
+  0%, 8% { opacity: 0; transform: translate(0,0) rotate(-16deg); }
+  12% { opacity: .8; }
+  26%, 100% { opacity: 0; transform: translate(36vw,-10.3vw) rotate(-16deg); }
+}
+
 .candidate-portrait { isolation: isolate; overflow: hidden; }
 .candidate-scene {
   position: absolute;
