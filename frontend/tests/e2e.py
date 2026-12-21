@@ -72,6 +72,7 @@ def run():
         assert download.value.suggested_filename=="atlas-ranked-candidates.csv"
         page.get_by_role("tab",name="Statistics",exact=True).click()
         page.get_by_role("heading",name="Discovery timeline").wait_for()
+        page.get_by_role("heading",name="Stellar flux consistency").wait_for()
         page.get_by_role("tab",name="Data pipeline",exact=True).click()
         page.get_by_role("heading",name="Ingestion history").wait_for()
         page.get_by_role("link",name="Top candidates",exact=True).click()

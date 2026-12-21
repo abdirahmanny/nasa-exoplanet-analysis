@@ -23,7 +23,9 @@ Radius and flux error intervals produce partial score bounds. Features without e
 
 The [Earth temperature reference](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html) approximates effective radiating temperature, not surface temperature. The weights and thresholds are heuristics, and correlated measurements, atmospheric properties and selection bias limit the interpretation.
 
-V1 ranks candidates by absolute radius and flux deviations from Earth. V2 also compares that baseline on the same snapshot.
+The two-feature baseline ranks candidates by absolute radius and flux deviations from Earth. Atlas compares that baseline with the four-feature score on the same snapshot.
+
+The Statistics tab also compares archived flux with the estimate 10^st_lum / pl_orbsmax², using planets with a recorded radius, positive flux and orbital distance, and a recorded stellar luminosity. Mean and median absolute relative differences are consistency diagnostics, not error estimates for NASA measurements.
 
 ## Clustering
 

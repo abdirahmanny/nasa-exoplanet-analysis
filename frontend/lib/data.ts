@@ -53,6 +53,24 @@ export function rankBundle(b:Bundle,weights:number[]):Rank[]{
     return {...r,rank:i+1,v1_rank:v1.get(r.name)??null,best_rank:hist[0],median_rank:hist.length%2?hist[mid]:(hist[mid-1]+hist[mid])/2,worst_rank:hist.at(-1)!,top10_fraction:hist.filter(x=>x<=10).length/hist.length};
   });
 }
+export function insolationSummary(planets: Planet[]) {
+  const differences: number[] = [];
+  for (const p of planets) {
+    const {pl_rade: radius, pl_insol: flux, st_lum: luminosity, pl_orbsmax: distance} = p;
+    if (radius === null || typeof flux !== "number" || flux <= 0 ||
+        typeof luminosity !== "number" || typeof distance !== "number" || distance <= 0) continue;
+    const difference = Math.abs(10 ** luminosity / distance ** 2 - flux) / flux * 100;
+    if (Number.isFinite(difference)) differences.push(difference);
+  }
+  differences.sort((a, b) => a - b);
+  const count = differences.length, mid = Math.floor(count / 2);
+  return {
+    count,
+    mean: count ? sum(differences) / count : null,
+    median: count ? (count % 2 ? differences[mid] : (differences[mid - 1] + differences[mid]) / 2) : null,
+  };
+}
+
 export const fmt=(v:Scalar|undefined,digits=2)=>v===null||v===undefined?"—":typeof v==="number"?(v!==0&&Math.abs(v)<10**(-digits)?v.toExponential(1):v.toLocaleString("en-US",{maximumFractionDigits:digits})):v;
 export const percent=(v:number,digits=0)=>`${(v*100).toFixed(digits)}%`;
 export function download(name:string,content:string,type="text/csv"){
