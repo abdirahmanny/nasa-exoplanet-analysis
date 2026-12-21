@@ -138,7 +138,7 @@ body:has(:is(.space-page,.observatory-page))::after {
 }
 .hero-content, .page-heading, .analysis-details,
 .catalog-toolbar, .catalog-grid, .method-grid, .candidate-winner,
-.runner-up-grid, .ranking-change, .home-section {
+.runner-up-grid, .home-section {
   animation: enter-view .45s ease-out both;
 }
 .score-track i, .rank-bar i, .horizontal-stat .bar i {

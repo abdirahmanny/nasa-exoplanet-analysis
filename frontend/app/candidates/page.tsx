@@ -32,7 +32,7 @@ function Candidates() {
   const {bundle,planets}=useData(),b=bundle!;
   const ranks=useMemo(()=>rankBundle(b,b.ranking.defaults),[b]);
   const lookup=useMemo(()=>new Map(planets.map(p=>[p.pl_name,p])),[planets]);
-  const winner=ranks[0],former=ranks.find(r=>r.v1_rank===1);
+  const winner=ranks[0];
   if(!winner)return <p>No candidates match the current screening criteria.</p>;
   const winnerPlanet=lookup.get(winner.name)!;
   return <>
@@ -43,7 +43,6 @@ function Candidates() {
       <div className="candidate-body"><Details planet={winnerPlanet} rank={winner}/></div>
     </section>
     <div className="runner-up-grid">{ranks.slice(1,3).map(rank=><section key={rank.name} id={"candidate-"+rank.rank} className="panel runner-up"><div className="candidate-title"><div><p className="eyebrow">Rank {rank.rank}</p><h2>{rank.name}</h2></div><strong className="winner-score">{fmt(rank.score,1)}<small>/100</small></strong></div><Details planet={lookup.get(rank.name)!} rank={rank}/></section>)}</div>
-    {former&&former.rank!==1&&<section className="panel ranking-change"><h2>Why did the original winner change?</h2><p>{former.name} ranked first using V1’s radius and stellar flux criteria. Under the four-feature V2 score, it ranks {former.rank} with {fmt(former.score,1)}/100 and {percent(former.coverage)} weighted data coverage. {former.similarities[2]===null?"Its reported mass is not used in scoring; the full mass weight is therefore unavailable. ":""}V2 rewards candidates with usable measurements across all four criteria; it does not prove that one world is more habitable.</p><div className="hero-actions"><Link className="button secondary" href={"/analysis/?planet="+encodeURIComponent(former.name)+"&view=similarity"}>Compare scores <ArrowUpRight size={15}/></Link><Link className="text-link" href="/methodology/">How ranking works <ArrowUpRight size={14}/></Link></div></section>}
   </>;
 }
 

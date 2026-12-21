@@ -176,8 +176,6 @@ body:has(.gateway-home){
 .candidate-title h2{font-size:26px;margin-top:6px}
 .runner-up .winner-score{font-size:30px}
 .runner-up .candidate-facts{grid-template-columns:1fr}
-.ranking-change{margin-top:20px;border-radius:15px;padding:24px}
-.ranking-change p{margin:12px 0 17px;max-width:1000px;line-height:1.7}
 @media(max-width:1000px){.site-nav:not(.site-nav-gateway){gap:12px}.nav-links{gap:15px}}
 @media(max-width:760px){.runner-up-grid{grid-template-columns:1fr}.candidate-portrait{min-height:260px;padding:24px}.candidate-body,.runner-up{padding:19px}.candidate-facts{grid-template-columns:1fr}.catalog-progress{font-size:11px}.plot-toolbar .segmented{flex-wrap:wrap}.space-page .observatory-atmosphere i{width:520px;height:290px}}
 @media(max-width:420px){.candidate-measures{gap:8px}.candidate-measures>div{padding:10px}.candidate-measures strong{font-size:17px}.candidate-title h2{font-size:22px}.candidate-title .winner-score{font-size:25px}.nav-links{gap:0}}
